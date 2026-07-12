@@ -14,6 +14,14 @@ export class ScrollController {
     this.lenis.raf(time);
   }
 
+  stop() {
+    this.lenis.stop();
+  }
+
+  start() {
+    this.lenis.start();
+  }
+
   get velocity() {
     return this.lenis.velocity;
   }

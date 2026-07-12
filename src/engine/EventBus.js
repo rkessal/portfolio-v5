@@ -39,6 +39,7 @@ export class EventBus {
 }
 
 export const Events = {
+  SCENE_ACTIVATING: 'SceneActivating',
   SCENE_INITIALIZED: 'SceneInitialized',
   SCENE_ENTERED: 'SceneEntered',
   SCENE_LEFT: 'SceneLeft',

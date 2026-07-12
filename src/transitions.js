@@ -15,7 +15,9 @@ function toggleGlobalNav(tl, previousName, nextName) {
     if (previousName) tl.to(nav, { autoAlpha: 0, yPercent: -100, duration: 0.5 }, 0);
     else gsap.set(nav, { autoAlpha: 0, yPercent: -100 });
   } else if (leavingProject) {
-    tl.to(nav, { autoAlpha: 1, yPercent: 0, duration: 0.5 }, 0);
+    // clearProps: a lingering transform (even translateY(0)) on nav would make it the
+    // containing block for .nav__menu's position:fixed mobile overlay, breaking it.
+    tl.to(nav, { autoAlpha: 1, yPercent: 0, duration: 0.5, clearProps: 'transform' }, 0);
   }
 }
 

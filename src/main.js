@@ -13,6 +13,7 @@ import { Cursor } from './components/Cursor.js';
 import { Starfield } from './components/Starfield.js';
 import { Preloader } from './components/Preloader.js';
 import { MobileNav } from './components/MobileNav.js';
+import { TransitionIndicator } from './components/TransitionIndicator.js';
 import { applyMagnetic } from './utils/magnetic.js';
 import { PROJECTS } from './data/projects.js';
 
@@ -83,6 +84,7 @@ async function main() {
 
   new Cursor(engine);
   new MobileNav(engine);
+  new TransitionIndicator(engine);
   document.querySelectorAll('.nav__menu a').forEach((el) => applyMagnetic(el, 0.1));
 
   const router = new Router(sceneManager, {

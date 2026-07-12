@@ -34,6 +34,7 @@ html {
   font-weight: 300;
   letter-spacing: -0.025rem;
   font-size: min(calc((100vw / 1920) * 10), 10px);
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -772,11 +773,11 @@ nav {
   }
 
   .about__awards__line-col-2 {
-    width: 45%;
+    width: 40%;
   }
 
   .about__awards__line-col-3 {
-    width: 30%;
+    width: 35%;
   }
 
   .about__process__line-col-1 {
@@ -789,6 +790,10 @@ nav {
 
   .about__process__line-col-3 {
     width: 55%;
+  }
+
+  .about__socials__platform {
+    display: unset;
   }
 
   .about img,
@@ -880,6 +885,19 @@ nav {
   text-transform: uppercase;
   letter-spacing: 0.05em;
   font-variant-numeric: tabular-nums;
+}
+
+.transition-indicator {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 5%;
+  height: 0.2rem;
+  background: var(--col-foreground-low-opacity);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 10000;
 }
 
 .debug-overlay {

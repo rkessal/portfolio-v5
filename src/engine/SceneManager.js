@@ -27,41 +27,48 @@ export class SceneManager {
     const SceneClass = this.sceneClasses.get(name);
     if (!SceneClass) throw new Error(`SceneManager: no scene registered as "${name}"`);
 
-    const previous = this.current;
-    const previousName = previous?.name ?? null;
-    previous?.onTransition();
+    this.eventBus.emit(Events.SCENE_ACTIVATING, { name });
+    this.engine.scroll.stop();
 
-    const next = new SceneClass({ name, engine: this.engine });
-    next.state = SceneState.LOADING;
+    try {
+      const previous = this.current;
+      const previousName = previous?.name ?? null;
+      previous?.onTransition();
 
-    const transition = getTransition(previousName, name);
-    if (transition.skipHeroReveal) next.skipHeroReveal = true;
+      const next = new SceneClass({ name, engine: this.engine });
+      next.state = SceneState.LOADING;
 
-    await next.init(params);
-    next.state = SceneState.LOADED;
-    this.eventBus.emit(Events.SCENE_INITIALIZED, { name });
+      const transition = getTransition(previousName, name);
+      if (transition.skipHeroReveal) next.skipHeroReveal = true;
 
-    // transition decides when next.enter() fires - a flying-thumbnail transition
-    // needs the hero reveal to wait until the mesh has actually landed.
-    const enterNext = () => next.enter(params);
-    await transition.run({ previous, next, params, engine: this.engine, enterNext });
+      await next.init(params);
+      next.state = SceneState.LOADED;
+      this.eventBus.emit(Events.SCENE_INITIALIZED, { name });
 
-    if (previous) {
-      previous.state = SceneState.LOADED;
-      previous.leave();
-      previous.destroy();
-      previous.state = SceneState.DISPOSED;
-      this.eventBus.emit(Events.SCENE_LEFT, { name: previous.name });
+      // transition decides when next.enter() fires - a flying-thumbnail transition
+      // needs the hero reveal to wait until the mesh has actually landed.
+      const enterNext = () => next.enter(params);
+      await transition.run({ previous, next, params, engine: this.engine, enterNext });
+
+      if (previous) {
+        previous.state = SceneState.LOADED;
+        previous.leave();
+        previous.destroy();
+        previous.state = SceneState.DISPOSED;
+        this.eventBus.emit(Events.SCENE_LEFT, { name: previous.name });
+      }
+
+      // next.containerEl is fixed/full-viewport until previous is gone, or it'd
+      // render in normal flow alongside it and land wherever document order puts it.
+      gsap.set(next.containerEl, { clearProps: true });
+      ScrollTrigger.refresh(); // container just moved from fixed to static flow
+
+      next.state = SceneState.ACTIVE;
+      this.current = next;
+      this.eventBus.emit(Events.SCENE_ENTERED, { name });
+    } finally {
+      this.engine.scroll.start();
     }
-
-    // next.containerEl is fixed/full-viewport until previous is gone, or it'd
-    // render in normal flow alongside it and land wherever document order puts it.
-    gsap.set(next.containerEl, { clearProps: true });
-    ScrollTrigger.refresh(); // container just moved from fixed to static flow
-
-    next.state = SceneState.ACTIVE;
-    this.current = next;
-    this.eventBus.emit(Events.SCENE_ENTERED, { name });
   }
 
   onResize(width, height) {
