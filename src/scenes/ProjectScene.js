@@ -42,7 +42,7 @@ function template(id, data) {
           <div class="project__nav__title">${id}.</div>
           <div class="project__nav__close"><a data-cursor="close" class="link" href="/">( X )</a></div>
         </nav>
-        <div class="project__link"><a class="link" href="${data.liveUrl}" target="_blank">live site</a></div>
+        <div class="project__link"><a data-cursor="external" class="link" href="${data.liveUrl}" target="_blank">live site</a></div>
       </div>
       <div class="project__wrapper">
         <div class="project__container">
