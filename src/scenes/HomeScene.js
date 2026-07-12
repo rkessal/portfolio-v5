@@ -19,12 +19,16 @@ export const PROJECTS = [
 
 function template() {
   const items = PROJECTS.map(
-    ({ key, href }) => `
+    ({ key, href, name }, index) => `
       <div class="home__projects__item">
         <a href="${href}" data-cursor="view">
           <figure class="home__projects__item__img">
             <img src="${key}" data-src="${key}" />
           </figure>
+          <div class="home__projects__item__caption">
+            <span>${name}</span>
+            <span>0${index + 1}</span>
+          </div>
         </a>
       </div>`
   ).join('');
