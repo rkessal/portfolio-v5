@@ -12,8 +12,8 @@ import { PROJECTS } from '../data/projects.js';
 const SCROLL_STRENGTH = 1;
 const OVERFLOW_THRESHOLD = window.innerWidth * 0.01;
 const MAX_SPEED = 0.025;
-const ZOOM_SCALE = 1.6;
-const ZOOM_MOUSE_STRENGTH = 0.08;
+const ZOOM_SCALE = 2.0;
+const ZOOM_MOUSE_STRENGTH = 0.58;
 const ZOOM_MOUSE_LERP = 0.08;
 
 function template(id, data) {
