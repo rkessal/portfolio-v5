@@ -44,17 +44,6 @@ export class Engine {
 
     this._onResize = this._debounce(() => this._resize(), 150);
     window.addEventListener('resize', this._onResize);
-
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) {
-        this.sceneManager.pauseAll();
-        this.stop();
-      } else {
-        this.start();
-        this.sceneManager.resumeAll();
-      }
-      this.eventBus.emit(Events.ENGINE_VISIBILITY, { hidden: document.hidden });
-    });
   }
 
   _applyQuality(settings) {
@@ -133,7 +122,7 @@ export class Engine {
       this.performance.mark('simulate');
       const target = now + this.simulatedLoadMs;
       // eslint-disable-next-line no-empty -- intentional busy-wait for the [L] debug toggle
-      while (performance.now() < target) {}
+      while (performance.now() < target) { }
       this.performance.measure('simulate', 'simulated');
     }
 

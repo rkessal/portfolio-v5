@@ -34,7 +34,12 @@ html {
   font-weight: 300;
   letter-spacing: -0.025rem;
   font-size: min(calc((100vw / 1920) * 10), 10px);
-  scrollbar-gutter: stable;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
 }
 
 body {
