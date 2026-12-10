@@ -12,6 +12,7 @@ const COLORS = {
   limeears: 0x98a57d,
   gilbalfas: 0xe0e0e0,
   kyoto: 0xc9749a,
+  klbeton: 0x0d5ba4,
 };
 
 export class Starfield {

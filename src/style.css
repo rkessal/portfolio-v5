@@ -504,7 +504,7 @@ nav {
 }
 
 [data-project-id='juri'] .project__next-project__name {
-  color: #98a57d;
+  color: #0d5ba4;
 }
 
 [data-project-id='limeears'] {
@@ -536,6 +536,21 @@ nav {
 
 [data-project-id='kyoto'] .project__next-project__name {
   color: #e082a8;
+}
+
+[data-project-id='klbeton'] {
+  background-color: #f2f2f2;
+}
+
+[data-project-id='klbeton'] .project__link a,
+[data-project-id='klbeton'] .project__details__table__line-col-1,
+[data-project-id='klbeton'] .project__nav__title,
+[data-project-id='klbeton'] .project__nav__number {
+  color: #0d5ba4;
+}
+
+[data-project-id='klbeton'] .project__next-project__name {
+  color: #98a57d;
 }
 
 .project__details {
@@ -600,6 +615,11 @@ nav {
 
 [data-project-id='limeears'] .project__media__item {
   width: 134rem;
+  height: 80rem;
+}
+
+[data-project-id='klbeton'] .project__media__item {
+  width: 142rem;
   height: 80rem;
 }
 
@@ -854,6 +874,10 @@ nav {
     aspect-ratio: 4 / 3;
     margin-right: 0;
     margin-bottom: calc(4 * var(--base-spacing)) !important;
+  }
+
+  [data-project-id='klbeton'] .project__media__item {
+    aspect-ratio: 16 / 9;
   }
 
   .project__next-project__wrapper {

@@ -12,6 +12,7 @@ const SCROLL_STRENGTH = 0.4;
 
 export const PROJECTS = [
   { id: 'juri', key: '/juri/juri-preview.webp', href: '/projects/juri', name: 'JURI' },
+  { id: 'klbeton', key: '/klbeton/klbeton-preview.webp', href: '/projects/klbeton', name: 'KL BETON' },
   { id: 'limeears', key: '/limeears/limeears-preview.webp', href: '/projects/limeears', name: 'LIMEEARS' },
   { id: 'gilbalfas', key: '/gilbalfas/gilbalfas-preview.webp', href: '/projects/gilbalfas', name: 'GILBALFAS' },
   { id: 'kyoto', key: '/kyoto/kyoto-preview.webp', href: '/projects/kyoto', name: 'KYOTO' },
